@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sebas.mp3 | Portfolio</title>
+    <meta name="description" content="Portfolio de sebas.mp3 - Creador, Productor y Desarrollador">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #050505;
+            --surface-color: #121212;
+            --surface-hover: #1a1a1a;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --accent-1: #3b82f6; /* Blue */
+            --accent-2: #8b5cf6; /* Purple */
+            --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Utils */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero & IG Card */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding-top: 80px;
+            position: relative;
+        }
+        .hero-bg {
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, rgba(5,5,5,0) 70%);
+            z-index: -1;
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .ig-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            margin-bottom: 3rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .ig-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px -12px rgba(139, 92, 246, 0.2);
+        }
+        .ig-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .profile-ring {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--ig-gradient);
+            padding: 3px;
+            animation: spin 8s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid var(--surface-color);
+            object-fit: cover;
+            /* To cancel spin on the image */
+            animation: spin 8s linear infinite reverse;
+        }
+        
+        .ig-stats {
+            display: flex;
+            gap: 1.5rem;
+            flex-grow: 1;
+            justify-content: center;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-val {
+            font-weight: 800;
+            font-size: 1.2rem;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ig-bio {
+            margin-bottom: 2rem;
+        }
+        .ig-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.2rem;
+        }
+        .verified-tick {
+            width: 16px;
+            height: 16px;
+            background: #3897f0;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .verified-tick svg {
+            width: 10px;
+            height: 10px;
+            fill: white;
+        }
+        .ig-category {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        .ig-desc {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .ig-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+        .btn-primary:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: var(--text-main);
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+        .mini-grid img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 4px;
+            transition: opacity 0.3s ease;
+        }
+        .mini-grid img:hover {
+            opacity: 0.8;
+        }
+
+        .hero-title {
+            text-align: center;
+            max-width: 800px;
+            margin-top: 2rem;
+        }
+        .hero-title h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        .hero-community {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* About Section */
+        .section {
+            padding: 8rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+        .section-header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .badge {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-1);
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .portfolio-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            cursor: pointer;
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        /* Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+        .metric-card {
+            background: var(--surface-color);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+        }
+        .metric-val {
+            font-size: 3.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--accent-2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--surface-color);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-socials a {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+        .footer-socials a:hover {
+            color: var(--text-main);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .about-content { grid-template-columns: 1fr; }
+            .metrics-grid { grid-template-columns: 1fr; }
+            .hero-title h1 { font-size: 2.5rem; }
+            .ig-header { flex-direction: column; text-align: center; }
+            .ig-stats { width: 100%; justify-content: space-around; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">sebas.mp3</div>
+            <div class="nav-links">
+                <a href="#about">Sobre mí</a>
+                <a href="#portfolio">Proyectos</a>
+                <a href="#contact">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container" style="display:flex; justify-content:center; width:100%;">
+            
+            <div class="ig-card reveal">
+                <div class="ig-header">
+                    <div class="profile-ring">
+                        <img src="assets/instagram/profile.jpg" alt="sebas.mp3 profile" class="profile-pic">
+                    </div>
+                    <div class="ig-stats">
+                        <div class="stat-item">
+                            <div class="stat-val">1</div>
+                            <div class="stat-label">Posts</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-val counter" data-target="174">0</div>
+                            <div class="stat-label">Seguidores</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-val counter" data-target="268">0</div>
+                            <div class="stat-label">Seguidos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ig-bio">
+                    <div class="ig-name">
+                        sebas.mp3
+                        <span class="verified-tick">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </span>
+                    </div>
+                    <div class="ig-category">Música y Tecnología</div>
+                    <div class="ig-desc">✦ @loveusuei
+✧ @milangela.as 
+⬡ Barquisimeto, VE 📍
+
+💻💽🎧</div>
+                </div>
+
+                <div class="ig-actions">
+                    <a href="https://instagram.com/s.ebazs" target="_blank" class="btn btn-primary">Seguir en IG</a>
+                    <a href="#contact" class="btn btn-secondary">Contactar</a>
+                </div>
+
+                <div class="mini-grid">
+                    <img src="assets/instagram/post-1.jpg" alt="Latest post">
+                    <img src="assets/instagram/post-1.jpg" alt="Latest post" style="filter: grayscale(100%);">
+                    <img src="assets/instagram/post-1.jpg" alt="Latest post" style="filter: brightness(0.5);">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="container hero-title reveal">
+            <h1>Creando experiencias a través del <span class="gradient-text">código y el sonido</span></h1>
+            <p class="hero-community">Diseño minimalista • Dark Mode • Responsive</p>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container about-content">
+            <div class="about-image reveal">
+                <!-- Reusing post image as placeholder for about -->
+                <img src="assets/instagram/post-1.jpg" alt="Studio Setup" style="width: 100%; border-radius: 24px; object-fit: cover; aspect-ratio: 1;">
+            </div>
+            <div class="about-text reveal" style="transition-delay: 0.2s">
+                <h2 class="section-title">Sobre mí</h2>
+                <p>Soy Sebas, un profesional híbrido ubicado en Barquisimeto, VE. Mi pasión se divide entre las ondas sonoras y las líneas de código (💻💽🎧).</p>
+                <p>Trabajo fusionando el desarrollo de software y la producción musical para crear experiencias inmersivas, modernas y de alto impacto estético.</p>
+                <div class="badges">
+                    <span class="badge">Producción Musical</span>
+                    <span class="badge">Desarrollo Web</span>
+                    <span class="badge">Diseño UI/UX</span>
+                    <span class="badge">Dirección Creativa</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Últimos Trabajos</h2>
+                <p style="color: var(--text-muted)">Una mirada a mi feed y proyectos recientes.</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item reveal" style="transition-delay: 0.1s">
+                    <img src="assets/instagram/post-1.jpg" alt="Post 1">
+                    <div class="portfolio-overlay">
+                        <h3>Setup & Workflow</h3>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal" style="transition-delay: 0.2s">
+                    <img src="assets/instagram/post-1.jpg" alt="Post 2" style="filter: hue-rotate(45deg);">
+                    <div class="portfolio-overlay">
+                        <h3>Desarrollo Web</h3>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal" style="transition-delay: 0.3s">
+                    <img src="assets/instagram/post-1.jpg" alt="Post 3" style="filter: contrast(1.2) brightness(0.8);">
+                    <div class="portfolio-overlay">
+                        <h3>Producción</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--surface-color)">
+        <div class="container">
+            <div class="metrics-grid">
+                <div class="metric-card reveal" style="transition-delay: 0.1s">
+                    <div class="metric-val counter" data-target="100">0</div>
+                    <p style="color: var(--text-muted)">Proyectos Completados</p>
+                </div>
+                <div class="metric-card reveal" style="transition-delay: 0.2s">
+                    <div class="metric-val counter" data-target="5">0</div>
+                    <p style="color: var(--text-muted)">Años de Experiencia</p>
+                </div>
+                <div class="metric-card reveal" style="transition-delay: 0.3s">
+                    <div class="metric-val counter" data-target="174">0</div>
+                    <p style="color: var(--text-muted)">Comunidad IG</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container reveal">
+            <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">¿Hablamos?</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Estoy disponible para trabajos freelance bajo presupuesto a medida.</p>
+            <a href="mailto:contacto@ejemplo.com" class="btn btn-primary" style="display: inline-block; margin-bottom: 3rem;">Enviar Email</a>
+            
+            <div style="color: var(--text-muted); font-size: 0.85rem;">
+                &copy; 2026 sebas.mp3. Todos los derechos reservados.<br>
+                Generado con AI desde Instagram.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for Reveal Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Counter animation trigger
+                    if(entry.target.classList.contains('metric-card') || entry.target.classList.contains('ig-card')) {
+                        const counters = entry.target.querySelectorAll('.counter');
+                        counters.forEach(counter => {
+                            const target = +counter.getAttribute('data-target');
+                            const duration = 2000;
+                            const increment = target / (duration / 16);
+                            let current = 0;
+
+                            const updateCounter = () => {
+                                current += increment;
+                                if (current < target) {
+                                    counter.innerText = Math.ceil(current);
+                                    requestAnimationFrame(updateCounter);
+                                } else {
+                                    counter.innerText = target + (target > 50 ? '+' : '');
+                                }
+                            };
+                            updateCounter();
+                        });
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect on hero background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroBg = document.querySelector('.hero-bg');
+            if(heroBg) {
+                heroBg.style.transform = `translate(-50%, ${scrolled * 0.4}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
